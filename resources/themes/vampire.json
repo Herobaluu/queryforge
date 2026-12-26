@@ -1,0 +1,19 @@
+{
+  "name": "Vampire",
+  "background": "#151116",
+  "foreground": "#E6DCE5",
+  "accent": "#B52D48",
+  "panel": "#241B28",
+  "border": "#49313F",
+  "selection": "#542536",
+  "keyword": "#B52D48",
+  "function": "#D6A0E8",
+  "datatype": "#8FC7B5",
+  "procedure": "#C17ACB",
+  "identifier": "#C9B8CC",
+  "variable": "#D9A66C",
+  "string": "#D99A86",
+  "number": "#B8C98A",
+  "comment": "#8C9A79",
+  "operator": "#E6DCE5"
+}

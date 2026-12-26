@@ -32,6 +32,9 @@ pub struct Span {
     pub kind: Kind,
 }
 
+/// Tamaño de fuente del editor. Lo comparten el resaltado y los números de línea.
+pub const EDITOR_FONT_SIZE: f32 = 14.0;
+
 const KEYWORDS: &[&str] = &[
     "SELECT", "FROM", "WHERE", "JOIN", "INNER", "LEFT", "RIGHT", "FULL", "OUTER", "CROSS", "ON",
     "AS", "AND", "OR", "NOT", "IN", "IS", "NULL", "LIKE", "BETWEEN", "EXISTS", "INSERT", "INTO",
@@ -214,7 +217,7 @@ fn color_of(theme: &Theme, kind: Kind) -> Color32 {
 }
 
 pub fn build_job(text: &str, theme: &Theme) -> LayoutJob {
-    let font = FontId::monospace(14.0);
+    let font = FontId::monospace(EDITOR_FONT_SIZE);
     let mut job = LayoutJob::default();
     for span in tokenize(text) {
         job.append(

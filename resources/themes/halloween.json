@@ -1,0 +1,19 @@
+{
+  "name": "Halloween",
+  "background": "#17121F",
+  "foreground": "#F0E6D2",
+  "accent": "#FF8C24",
+  "panel": "#251B32",
+  "border": "#49304F",
+  "selection": "#683D20",
+  "keyword": "#FF8C24",
+  "function": "#C5A0FF",
+  "datatype": "#8ED6A0",
+  "procedure": "#D878C8",
+  "identifier": "#F0D6A8",
+  "variable": "#E6B85C",
+  "string": "#A8D98D",
+  "number": "#F29B66",
+  "comment": "#A18A9F",
+  "operator": "#F0E6D2"
+}

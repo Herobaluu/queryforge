@@ -98,7 +98,7 @@ impl Theme {
         v.override_text_color = Some(self.foreground);
         v.selection.bg_fill = self.selection;
         v.hyperlink_color = self.accent;
-        v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, self.border);
+        v.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, self.border);
         ctx.set_visuals(v);
     }
 }
