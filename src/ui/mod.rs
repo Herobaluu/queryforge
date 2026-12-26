@@ -1,5 +1,9 @@
 pub mod close_dialog;
 pub mod editor;
+pub mod icons;
+pub mod menu_bar;
+pub mod presets;
+pub mod results;
 pub mod shortcuts;
 pub mod status_bar;
 pub mod tabs;

@@ -1,6 +1,5 @@
 use crate::theme::Theme;
 
-/// Intenciones del usuario. Los paneles las emiten y `app.rs` las ejecuta.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Action {
     NewDocument,
@@ -12,6 +11,8 @@ pub enum Action {
     ResolveClose { index: usize, decision: CloseDecision },
     SetTheme(ThemeChoice),
     ImportTheme,
+    OpenSettings,
+    SetResultsView(ResultsView),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -41,4 +42,11 @@ impl ThemeChoice {
             ThemeChoice::Dark => Theme::dark(),
         }
     }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum ResultsView {
+    #[default]
+    Table,
+    Text,
 }

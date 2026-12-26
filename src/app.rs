@@ -1,7 +1,7 @@
 use eframe::egui;
 
 use crate::{
-    actions::{Action, CloseDecision, ThemeChoice},
+    actions::{Action, CloseDecision, ResultsView, ThemeChoice},
     editor::{document::Document, documents::DocumentSet},
     highlight::Highlighter,
     theme::Theme,
@@ -15,6 +15,9 @@ pub struct QueryForgeApp {
     theme_dirty: bool,
     highlighter: Highlighter,
     pending_close: Option<usize>,
+    results_view: ResultsView,
+    settings_open: bool,
+    settings_needs_center: bool,
 }
 
 impl QueryForgeApp {
@@ -26,6 +29,9 @@ impl QueryForgeApp {
             theme_dirty: true,
             highlighter: Highlighter::default(),
             pending_close: None,
+            results_view: ResultsView::default(),
+            settings_open: false,
+            settings_needs_center: false,
         }
     }
 
@@ -46,6 +52,11 @@ impl QueryForgeApp {
             Action::ResolveClose { index, decision } => self.resolve_close(index, decision),
             Action::SetTheme(choice) => self.set_theme(choice.theme()),
             Action::ImportTheme => self.import_theme(),
+            Action::OpenSettings => {
+                self.settings_open = true;
+                self.settings_needs_center = true;
+            }
+            Action::SetResultsView(view) => self.results_view = view,
         }
     }
 
@@ -151,18 +162,42 @@ impl eframe::App for QueryForgeApp {
             self.theme_dirty = false;
         }
 
-        // Los paneles solo emiten acciones; el estado cambia al despachar.
         let mut actions = Vec::new();
+
+        // Orden de paneles: superiores, inferiores, lateral y, al final, el central.
         ui::shortcuts::collect(ctx, self.docs.active_index(), &mut actions);
+        ui::menu_bar::show(ctx, &mut actions);
         ui::toolbar::show(ctx, &self.theme.name, &mut actions);
         ui::tabs::show(ctx, &self.docs, &mut actions);
         ui::status_bar::show(ctx, &self.status);
+        ui::results::show(ctx, self.results_view, &mut actions);
+        ui::presets::show(ctx);
         ui::editor::show(ctx, &mut self.docs, &mut self.highlighter, &self.theme);
 
         if let Some(index) = self.pending_close {
             if let Some(doc) = self.docs.get(index) {
                 ui::close_dialog::show(ctx, &doc.title, index, &mut actions);
             }
+        }
+
+        if self.settings_open {
+            let screen_center = ctx.screen_rect().center();
+            let mut window = egui::Window::new("Settings")
+                .open(&mut self.settings_open)
+                .pivot(egui::Align2::CENTER_CENTER)
+                .default_width(420.0)
+                .collapsible(false);
+
+            // Solo en el primer frame después de abrirla: la ventana se centra
+            // y luego el usuario puede moverla con normalidad.
+            if self.settings_needs_center {
+                window = window.current_pos(screen_center);
+                self.settings_needs_center = false;
+            }
+
+            window.show(ctx, |ui| {
+                ui.weak("Configuración disponible en la Etapa 3.");
+            });
         }
 
         for action in actions {
