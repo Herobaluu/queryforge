@@ -1,0 +1,19 @@
+{
+  "name": "Claro",
+  "background": "#FFFFFF",
+  "foreground": "#1F2328",
+  "accent": "#0969DA",
+  "panel": "#F3F4F6",
+  "border": "#D0D7DE",
+  "selection": "#BBDEFB",
+  "keyword": "#0550AE",
+  "function": "#8250DF",
+  "datatype": "#953800",
+  "procedure": "#6639BA",
+  "identifier": "#1F2328",
+  "variable": "#CF222E",
+  "string": "#0A3069",
+  "number": "#0E6E4E",
+  "comment": "#6E7781",
+  "operator": "#57606A"
+}

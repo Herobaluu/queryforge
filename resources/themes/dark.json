@@ -1,0 +1,19 @@
+{
+  "name": "Oscuro",
+  "background": "#1E1E1E",
+  "foreground": "#D4D4D4",
+  "accent": "#569CD6",
+  "panel": "#252526",
+  "border": "#3C3C3C",
+  "selection": "#264F78",
+  "keyword": "#569CD6",
+  "function": "#DCDCAA",
+  "datatype": "#4EC9B0",
+  "procedure": "#C586C0",
+  "identifier": "#9CDCFE",
+  "variable": "#E5C07B",
+  "string": "#CE9178",
+  "number": "#B5CEA8",
+  "comment": "#6A9955",
+  "operator": "#D4D4D4"
+}
